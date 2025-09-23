@@ -72,6 +72,9 @@ GROUP BY product;
 ```
 - MySQL enforces proper aggregation → always correct and predictable.
 
+<img width="732" height="531" alt="image" src="https://github.com/user-attachments/assets/6f6875ad-7c46-42cf-9caa-aa5f04c80652" />
+
+
 ## Summary
 - Query differences came from **SQL mode** settings, not schema or data.
 - `ONLY_FULL_GROUP_BY` was the main culprit, enforcing that `ORDER BY` columns be included in `SELECT DISTINCT`.
