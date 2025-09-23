@@ -1,7 +1,7 @@
 # README: MySQL SQL Modes and Query Differences
 
 ## Introduction
-This README summarizes the discussion about why a SQL query behaved differently on two MySQL servers and explains the role of **SQL modes**. It also includes a step-by-step guide, examples, and a tip.
+This README summarizes why a SQL query behaved differently on two MySQL servers and explains the role of **SQL modes**. It includes a step-by-step guide, examples, a random demo query, and a tip.
 
 ## Why the Query Worked on One Machine but Failed on Another
 - The same query ran fine on one server but failed on another with error:
@@ -41,6 +41,36 @@ This README summarizes the discussion about why a SQL query behaved differently 
 | NO_ZERO_DATE              | Allows `'0000-00-00'`                                   | Throws error                                                |
 | ERROR_FOR_DIVISION_BY_ZERO| `10/0` → returns `NULL`                                 | Throws error                                                |
 | NO_ENGINE_SUBSTITUTION    | Missing engine silently replaced                        | Throws error, forces explicit engine availability           |
+
+## Random Example Demo
+Imagine a table:
+```sql
+CREATE TABLE sales (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product VARCHAR(50),
+  quantity INT,
+  sale_date DATE
+);
+
+INSERT INTO sales (product, quantity, sale_date) VALUES
+('Apples', 10, '2025-09-01'),
+('Bananas', 5, '2025-09-01'),
+('Apples', 15, '2025-09-02');
+```
+
+### Query without `ONLY_FULL_GROUP_BY`
+```sql
+SELECT product, sale_date FROM sales GROUP BY product;
+```
+- MySQL (lenient) picks a random `sale_date` for each product.
+
+### Query with `ONLY_FULL_GROUP_BY`
+```sql
+SELECT product, MAX(sale_date) AS last_sale
+FROM sales
+GROUP BY product;
+```
+- MySQL enforces proper aggregation → always correct and predictable.
 
 ## Summary
 - Query differences came from **SQL mode** settings, not schema or data.
