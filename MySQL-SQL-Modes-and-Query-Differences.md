@@ -82,3 +82,23 @@ GROUP BY product;
 
 ## Tip
 Always design queries to be portable under strict SQL modes (`ONLY_FULL_GROUP_BY` on). This avoids surprises when deploying across different environments and makes your SQL more standard-compliant.
+
+
+# MySQL `ONLY_FULL_GROUP_BY` and `sql_mode` Handling
+
+## What is `ONLY_FULL_GROUP_BY`?
+- A SQL mode in MySQL that enforces strict `GROUP BY` rules.
+- Requires all columns in `SELECT` to either:
+  - Appear in the `GROUP BY`, or
+  - Be wrapped in an aggregate function (`SUM`, `MAX`, `COUNT`, etc.).
+- Enabled by default in MySQL 5.7+.
+
+---
+
+## Checking Current Modes
+```sql
+-- Check current session
+SELECT @@sql_mode;
+
+-- Check global (server-wide default for new connections)
+SHOW GLOBAL VARIABLES LIKE 'sql_mode';
